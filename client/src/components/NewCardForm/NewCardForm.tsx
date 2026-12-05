@@ -5,6 +5,7 @@ import styles from "./NewCardForm.module.css";
 
 export function NewCardForm() {
   const [title, setTitle] = useState("");
+  const isEmpty = !title.trim();
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
@@ -33,7 +34,7 @@ export function NewCardForm() {
       <button
         className={styles.button}
         type="submit"
-        disabled={mutation.isPending}
+        disabled={isEmpty || mutation.isPending}
       >
         {mutation.isPending ? "Добавление…" : "Добавить"}
       </button>
