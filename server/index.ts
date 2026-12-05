@@ -1,0 +1,32 @@
+import express from 'express';
+import { randomUUID } from 'node:crypto';
+
+const app = express();
+const PORT = 3001;
+
+app.use(express.json());
+
+// Данные из client/db.json
+const cards = [
+  { id: "1", title: "Спроектировать структуру доски", isDone: false },
+  { id: "2", title: "Подключить доску к серверу", isDone: false },
+  { id: "3", title: "Добавить фильтр выполненных карточек", isDone: false }
+];
+
+app.get('/cards', (req, res) => {
+  res.json(cards);
+});
+
+app.post('/cards', (req, res) => {
+  const { title } = req.body;
+  if (!title || !title.trim()) {
+    return res.status(400).json({ error: "Название не может быть пустым" });
+  }
+  const card = { id: randomUUID(), title: title.trim(), isDone: false };
+  cards.push(card);
+  return res.status(201).json(card);
+});
+
+app.listen(PORT, () => {
+  console.log(`Сервер запущен на http://localhost:${PORT}`);
+});
