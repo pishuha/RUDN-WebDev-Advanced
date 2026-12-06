@@ -1,5 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
-import { fetchCards } from "./api/cards";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { fetchCards, deleteCard } from "./api/cards";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
@@ -10,6 +10,17 @@ function App() {
     queryKey: ["cards"],
     queryFn: fetchCards,
   });
+  const queryClient = useQueryClient();
+  const deleteMutation = useMutation({
+    mutationFn: deleteCard,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cards"] });
+    },
+  });
+
+  const onDelete = (id: string) => {
+    deleteMutation.mutate(id);
+  };
 
   return (
     <div className={styles.app}>
@@ -20,7 +31,7 @@ function App() {
           {isLoading ? (
             <p>Загрузка…</p>
           ) : (
-            <BoardColumn cards={cards || []} />
+            <BoardColumn cards={cards || []} onDelete={onDelete} />
           )}
         </div>
       </main>
