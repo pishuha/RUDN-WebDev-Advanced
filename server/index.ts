@@ -37,6 +37,14 @@ app.delete('/cards/:id', (req, res) => {
   return res.status(200).json(deleted);
 });
 
+app.use((req, res) => {
+  res.status(404).json({ error: "Путь не найден" });
+});
+
+app.use((err: unknown, req: import('express').Request, res: import('express').Response, next: import('express').NextFunction) => {
+  res.status(500).json({ error: "Внутренняя ошибка сервера" });
+});
+
 app.listen(PORT, () => {
   console.log(`Сервер запущен на http://localhost:${PORT}`);
 });
