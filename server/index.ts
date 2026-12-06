@@ -27,6 +27,24 @@ app.post('/cards', (req, res) => {
   return res.status(201).json(card);
 });
 
+app.delete('/cards/:id', (req, res) => {
+  const { id } = req.params;
+  const index = cards.findIndex(c => c.id === id);
+  if (index === -1) {
+    return res.status(404).json({ error: "Карточка не найдена" });
+  }
+  const [deleted] = cards.splice(index, 1);
+  return res.status(200).json(deleted);
+});
+
+app.use((req, res) => {
+  res.status(404).json({ error: "Путь не найден" });
+});
+
+app.use((err: unknown, req: import('express').Request, res: import('express').Response, next: import('express').NextFunction) => {
+  res.status(500).json({ error: "Внутренняя ошибка сервера" });
+});
+
 app.listen(PORT, () => {
   console.log(`Сервер запущен на http://localhost:${PORT}`);
 });

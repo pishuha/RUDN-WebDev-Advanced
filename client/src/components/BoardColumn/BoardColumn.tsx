@@ -5,9 +5,10 @@ import styles from "./BoardColumn.module.css";
 
 type Props = {
   cards: Card[];
+  onDelete: (id: string) => void;
 };
 
-export function BoardColumn({ cards }: Props) {
+export function BoardColumn({ cards, onDelete }: Props) {
   const hideDone = useBoardFiltersStore((state) => state.hideDone);
 
   const visibleCards = hideDone
@@ -21,8 +22,10 @@ export function BoardColumn({ cards }: Props) {
         {visibleCards.map((card) => (
           <BoardCard
             key={card.id}
+            id={card.id}
             title={card.title}
             isDone={card.isDone}
+            onDelete={onDelete}
           />
         ))}
       </div>
