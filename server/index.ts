@@ -1,5 +1,6 @@
 import express from 'express';
 import { randomUUID } from 'node:crypto';
+import type { Card } from './types/card.js';
 
 const app = express();
 const PORT = 3001;
@@ -7,7 +8,7 @@ const PORT = 3001;
 app.use(express.json());
 
 // Данные из client/db.json
-const cards = [
+const cards: Card[] = [
   { id: "1", title: "Спроектировать структуру доски", isDone: false },
   { id: "2", title: "Подключить доску к серверу", isDone: false },
   { id: "3", title: "Добавить фильтр выполненных карточек", isDone: false }
@@ -22,7 +23,7 @@ app.post('/cards', (req, res) => {
   if (!title || !title.trim()) {
     return res.status(400).json({ error: "Название не может быть пустым" });
   }
-  const card = { id: randomUUID(), title: title.trim(), isDone: false };
+  const card: Card = { id: randomUUID(), title: title.trim(), isDone: false };
   cards.push(card);
   return res.status(201).json(card);
 });
