@@ -24,9 +24,9 @@ export async function deleteCard(id: string): Promise<boolean> {
   return true;
 }
 
-export async function toggleCard(id: string): Promise<Card | undefined> {
+export async function toggleCard(id: string, isDone: boolean): Promise<Card | undefined> {
   const card = cards.find(c => c.id === id);
   if (!card) return undefined;
-  card.isDone = !card.isDone;
+  card.isDone = isDone;
   return card;
 }
