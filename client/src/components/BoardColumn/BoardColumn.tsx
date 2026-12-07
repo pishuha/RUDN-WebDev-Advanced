@@ -6,9 +6,10 @@ import styles from "./BoardColumn.module.css";
 type Props = {
   cards: Card[];
   onDelete: (id: string) => void;
+  onToggle: (id: string, isDone: boolean) => void;
 };
 
-export function BoardColumn({ cards, onDelete }: Props) {
+export function BoardColumn({ cards, onDelete, onToggle }: Props) {
   const hideDone = useBoardFiltersStore((state) => state.hideDone);
 
   const visibleCards = hideDone
@@ -26,6 +27,7 @@ export function BoardColumn({ cards, onDelete }: Props) {
             title={card.title}
             isDone={card.isDone}
             onDelete={onDelete}
+            onToggle={(id) => onToggle(id, !card.isDone)}
           />
         ))}
       </div>

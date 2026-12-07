@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { getAllCards, createCard, deleteCard } from '../services/cards.service.ts';
+import { getAllCards, createCard, deleteCard, toggleCard } from '../services/cards.service.ts';
 
 export async function getAllCardsHandler(req: Request, res: Response): Promise<void> {
   const cards = await getAllCards();
@@ -20,4 +20,15 @@ export async function deleteCardHandler(req: Request, res: Response): Promise<vo
     return;
   }
   res.status(200).json({ deleted: true });
+}
+
+export async function toggleCardHandler(req: Request, res: Response): Promise<void> {
+  const { id } = req.params;
+  const { isDone } = req.body;
+  const card = await toggleCard(Array.isArray(id) ? id[0] : id, isDone);
+  if (!card) {
+    res.status(404).json({ error: "Карточка не найдена" });
+    return;
+  }
+  res.status(200).json(card);
 }
