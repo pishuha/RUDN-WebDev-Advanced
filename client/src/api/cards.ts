@@ -15,3 +15,10 @@ export async function createCard(data: { title: string; isDone: boolean }): Prom
   if (!response.ok) throw new Error("Не удалось создать карточку");
   return response.json();
 }
+
+export async function deleteCard(id: string): Promise<void> {
+  const response = await fetch(`/api/cards/${id}`, {
+    method: "DELETE",
+  });
+  if (!response.ok) throw new Error("Не удалось удалить карточку");
+}
