@@ -23,3 +23,10 @@ export async function deleteCard(id: string): Promise<boolean> {
   cards.splice(index, 1);
   return true;
 }
+
+export async function toggleCard(id: string): Promise<Card | undefined> {
+  const card = cards.find(c => c.id === id);
+  if (!card) return undefined;
+  card.isDone = !card.isDone;
+  return card;
+}
