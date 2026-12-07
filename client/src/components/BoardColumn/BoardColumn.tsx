@@ -1,26 +1,20 @@
 import type { Card } from "../../types/card";
 import { BoardCard } from "../BoardCard/BoardCard";
-import { useBoardFiltersStore } from "../../store/boardFilters";
 import styles from "./BoardColumn.module.css";
 
 type Props = {
   cards: Card[];
+  hideDone: boolean;
   onDelete: (id: string) => void;
   onToggle: (id: string, isDone: boolean) => void;
 };
 
-export function BoardColumn({ cards, onDelete, onToggle }: Props) {
-  const hideDone = useBoardFiltersStore((state) => state.hideDone);
-
-  const visibleCards = hideDone
-    ? cards.filter((card) => !card.isDone)
-    : cards;
-
+export function BoardColumn({ cards, hideDone, onDelete, onToggle }: Props) {
   return (
     <section className={styles.column}>
-      <h2 className={styles.title}>К выполнению</h2>
+      <h2 className={styles.title}>К выполнению{hideDone ? " (скрыты выполненные)" : ""}</h2>
       <div className={styles.cards}>
-        {visibleCards.map((card) => (
+        {cards.map((card) => (
           <BoardCard
             key={card.id}
             id={card.id}
