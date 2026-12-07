@@ -24,7 +24,8 @@ export async function deleteCardHandler(req: Request, res: Response): Promise<vo
 
 export async function toggleCardHandler(req: Request, res: Response): Promise<void> {
   const { id } = req.params;
-  const card = await toggleCard(Array.isArray(id) ? id[0] : id);
+  const { isDone } = req.body;
+  const card = await toggleCard(Array.isArray(id) ? id[0] : id, isDone);
   if (!card) {
     res.status(404).json({ error: "Карточка не найдена" });
     return;
