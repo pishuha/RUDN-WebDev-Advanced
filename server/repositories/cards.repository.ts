@@ -2,8 +2,9 @@ import { pool } from '../db/pool.ts';
 import type { Card, CardRow } from '../types/card.ts';
 import { toCard } from '../types/card.ts';
 
-export async function findAll(): Promise<Card[]> {
-  const res = await pool.query<CardRow>('SELECT id, title, is_done, is_urgent FROM cards');
+export async function findAll(hideDone?: boolean): Promise<Card[]> {
+  const whereClause = hideDone === true ? 'WHERE is_done = false' : '';
+  const res = await pool.query<CardRow>(`SELECT id, title, is_done, is_urgent FROM cards ${whereClause}`);
   return res.rows.map(toCard);
 }
 
