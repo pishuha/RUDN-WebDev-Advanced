@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { fetchCards, deleteCard } from "./api/cards";
+import { fetchCards, deleteCard, toggleCard } from "./api/cards";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
@@ -18,8 +18,19 @@ function App() {
     },
   });
 
+  const toggleMutation = useMutation({
+    mutationFn: ({ id, isDone }: { id: string; isDone: boolean }) => toggleCard(id, isDone),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cards"] });
+    },
+  });
+
   const onDelete = (id: string) => {
     deleteMutation.mutate(id);
+  };
+
+  const onToggle = (id: string, isDone: boolean) => {
+    toggleMutation.mutate({ id, isDone });
   };
 
   return (
@@ -31,7 +42,7 @@ function App() {
           {isLoading ? (
             <p>Загрузка…</p>
           ) : (
-            <BoardColumn cards={cards || []} onDelete={onDelete} />
+            <BoardColumn cards={cards || []} onDelete={onDelete} onToggle={onToggle} />
           )}
         </div>
       </main>

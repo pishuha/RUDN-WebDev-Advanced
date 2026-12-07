@@ -36,6 +36,29 @@
   opacity: 1;
 }
 
+.toggleBtn {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  transition: background-color 0.15s;
+}
+
+.toggleBtn:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
 .title {
   display: block;
 }
