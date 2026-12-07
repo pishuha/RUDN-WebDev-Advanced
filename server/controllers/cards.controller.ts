@@ -13,8 +13,8 @@ export async function createCardHandler(req: Request, res: Response): Promise<vo
 }
 
 export async function deleteCardHandler(req: Request, res: Response): Promise<void> {
-  const { id } = req.params;
-  const deleted = await deleteCard(Array.isArray(id) ? id[0] : id);
+  const id = Number(req.params.id);
+  const deleted = await deleteCard(id);
   if (!deleted) {
     res.status(404).json({ error: "Карточка не найдена" });
     return;
@@ -23,9 +23,9 @@ export async function deleteCardHandler(req: Request, res: Response): Promise<vo
 }
 
 export async function toggleCardHandler(req: Request, res: Response): Promise<void> {
-  const { id } = req.params;
+  const id = Number(req.params.id);
   const { isDone } = req.body;
-  const card = await toggleCard(Array.isArray(id) ? id[0] : id, isDone);
+  const card = await toggleCard(id, isDone);
   if (!card) {
     res.status(404).json({ error: "Карточка не найдена" });
     return;
