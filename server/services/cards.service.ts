@@ -2,8 +2,8 @@ import * as repo from '../repositories/cards.repository.ts';
 
 const CURRENT_USER_ID = 1;
 
-export async function getAllCards(): Promise<import('../types/card.ts').Card[]> {
-  return repo.findAll();
+export async function getAllCards(hideDone?: boolean): Promise<import('../types/card.ts').Card[]> {
+  return repo.findAll(hideDone);
 }
 
 export async function createCard(title: string): Promise<import('../types/card.ts').Card> {

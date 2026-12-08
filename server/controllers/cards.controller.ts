@@ -2,7 +2,9 @@ import type { Request, Response } from 'express';
 import { getAllCards, createCard, deleteCard, toggleCard } from '../services/cards.service.ts';
 
 export async function getAllCardsHandler(req: Request, res: Response): Promise<void> {
-  const cards = await getAllCards();
+  const raw = req.query.hideDone;
+  const hideDone = raw === 'true' ? true : undefined;
+  const cards = await getAllCards(hideDone);
   res.json(cards);
 }
 
